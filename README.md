@@ -13,17 +13,17 @@ Rangpur, Bangladesh · [@0x7byte](https://github.com/0x7byte)
 ## Live source heartbeat
 
 ```text
-PUBLIC REPOSITORIES  7
+PUBLIC REPOSITORIES  6
 SOURCE STARS         0
 SOURCE FORKS         0
-CONTRIBUTIONS        211 in the last year
+CONTRIBUTIONS        209 in the last year
 LAST CONTRIBUTION    07 Oct 2026
 LATEST SOURCE        AQSH · 07 Oct 2026
 ```
 
 ## Coding Footprint in Public Source
 
-> **Live public data** · 6 public development repositories · latest source update 07 Oct 2026
+> **Live public data** · 5 public development repositories · latest source update 07 Oct 2026
 
 ```text
 C          80.20%  🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨▫▫▫▫  98,843 bytes
@@ -53,18 +53,7 @@ Public source repository
 </details>
 
 <details>
-<summary><strong>02 · AquaShield</strong> · source · updated 13 Sep 2026</summary>
-
-Public source repository
-
-`source` · updated 13 Sep 2026 · 0 stars · 0 forks
-
-[Open source →](https://github.com/0x7byte/AquaShield)
-
-</details>
-
-<details>
-<summary><strong>03 · fractal_tree</strong> · C · updated 04 Sep 2026</summary>
+<summary><strong>02 · fractal_tree</strong> · C · updated 04 Sep 2026</summary>
 
 Recursive fractal tree visualizer in C with Raylib — recursion, trigonometry, and real-time graphics.
 
@@ -75,7 +64,7 @@ Recursive fractal tree visualizer in C with Raylib — recursion, trigonometry, 
 </details>
 
 <details>
-<summary><strong>04 · student-hall-management-system</strong> · C · updated 24 Aug 2026</summary>
+<summary><strong>03 · student-hall-management-system</strong> · C · updated 24 Aug 2026</summary>
 
 Public source repository
 
@@ -86,7 +75,7 @@ Public source repository
 </details>
 
 <details>
-<summary><strong>05 · vehicle-management-system</strong> · C · updated 24 Aug 2026</summary>
+<summary><strong>04 · vehicle-management-system</strong> · C · updated 24 Aug 2026</summary>
 
 Public source repository
 
@@ -97,7 +86,7 @@ Public source repository
 </details>
 
 <details>
-<summary><strong>06 · RLE_Compressor-Decompressor</strong> · C · updated 24 Aug 2026</summary>
+<summary><strong>05 · RLE_Compressor-Decompressor</strong> · C · updated 24 Aug 2026</summary>
 
 Public source repository
 
@@ -112,11 +101,11 @@ Public source repository
 ## Latest GitHub trace
 
 ```text
-LATEST EVENT   — · No recent public event is currently available
+LATEST EVENT   29 Nov 2026 · Starred byrantech/laptop
 SYNC WINDOW    every 5 minutes
 ```
 
-- No recent public event is currently available through GitHub’s public events feed.
+- **29 Nov 2026** — Starred `byrantech/laptop`
 
 ---
 

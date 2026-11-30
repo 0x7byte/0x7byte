@@ -13,22 +13,24 @@ Rangpur, Bangladesh · [@0x7byte](https://github.com/0x7byte)
 ## Live source heartbeat
 
 ```text
-PUBLIC REPOSITORIES  6
+PUBLIC REPOSITORIES  7
 SOURCE STARS         0
 SOURCE FORKS         0
-CONTRIBUTIONS        209 in the last year
-LAST CONTRIBUTION    07 Oct 2026
-LATEST SOURCE        AQSH · 07 Oct 2026
+CONTRIBUTIONS        213 in the last year
+LAST CONTRIBUTION    30 Nov 2026
+LATEST SOURCE        0x7byte.github.io · 30 Nov 2026
 ```
 
 ## Coding Footprint in Public Source
 
-> **Live public data** · 5 public development repositories · latest source update 07 Oct 2026
+> **Live public data** · 6 public development repositories · latest source update 30 Nov 2026
 
 ```text
-C          80.20%  🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨▫▫▫▫  98,843 bytes
-C++        19.40%  🟩🟩🟩🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫  23,905 bytes
-Makefile   00.40%  🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫  497 bytes
+C          35.91%  🟩🟩🟩🟩🟩🟩🟩🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫  98,843 bytes
+CSS        22.49%  🟩🟩🟩🟩🟨▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫  61,902 bytes
+JavaScript 21.42%  🟩🟩🟩🟩🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫  58,969 bytes
+HTML       11.32%  🟩🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫  31,169 bytes
+C++        08.68%  🟩🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫  23,905 bytes
 ```
 
 🟩 language share · 🟨 language of the latest public source update · ▫ remaining scale
@@ -42,7 +44,18 @@ Makefile   00.40%  🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫
 ## Public build records
 
 <details open>
-<summary><strong>01 · AQSH</strong> · C · updated 07 Oct 2026</summary>
+<summary><strong>01 · 0x7byte.github.io</strong> · CSS · updated 30 Nov 2026</summary>
+
+Personal portfolio — competitive programmer and systems developer
+
+`CSS` · updated 30 Nov 2026 · 0 stars · 0 forks
+
+[Open source →](https://github.com/0x7byte/0x7byte.github.io)
+
+</details>
+
+<details>
+<summary><strong>02 · AQSH</strong> · C · updated 07 Oct 2026</summary>
 
 Public source repository
 
@@ -53,7 +66,7 @@ Public source repository
 </details>
 
 <details>
-<summary><strong>02 · fractal_tree</strong> · C · updated 04 Sep 2026</summary>
+<summary><strong>03 · fractal_tree</strong> · C · updated 04 Sep 2026</summary>
 
 Recursive fractal tree visualizer in C with Raylib — recursion, trigonometry, and real-time graphics.
 
@@ -64,7 +77,7 @@ Recursive fractal tree visualizer in C with Raylib — recursion, trigonometry, 
 </details>
 
 <details>
-<summary><strong>03 · student-hall-management-system</strong> · C · updated 24 Aug 2026</summary>
+<summary><strong>04 · student-hall-management-system</strong> · C · updated 24 Aug 2026</summary>
 
 Public source repository
 
@@ -75,7 +88,7 @@ Public source repository
 </details>
 
 <details>
-<summary><strong>04 · vehicle-management-system</strong> · C · updated 24 Aug 2026</summary>
+<summary><strong>05 · vehicle-management-system</strong> · C · updated 24 Aug 2026</summary>
 
 Public source repository
 
@@ -86,7 +99,7 @@ Public source repository
 </details>
 
 <details>
-<summary><strong>05 · RLE_Compressor-Decompressor</strong> · C · updated 24 Aug 2026</summary>
+<summary><strong>06 · RLE_Compressor-Decompressor</strong> · C · updated 24 Aug 2026</summary>
 
 Public source repository
 

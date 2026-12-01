@@ -16,8 +16,8 @@ Rangpur, Bangladesh · [@0x7byte](https://github.com/0x7byte)
 PUBLIC REPOSITORIES  7
 SOURCE STARS         0
 SOURCE FORKS         0
-CONTRIBUTIONS        213 in the last year
-LAST CONTRIBUTION    30 Nov 2026
+CONTRIBUTIONS        214 in the last year
+LAST CONTRIBUTION    01 Dec 2026
 LATEST SOURCE        0x7byte.github.io · 30 Nov 2026
 ```
 
@@ -114,10 +114,11 @@ Public source repository
 ## Latest GitHub trace
 
 ```text
-LATEST EVENT   29 Nov 2026 · Starred byrantech/laptop
+LATEST EVENT   30 Nov 2026 · Starred blacklanternsecurity/bbot
 SYNC WINDOW    every 5 minutes
 ```
 
+- **30 Nov 2026** — Starred `blacklanternsecurity/bbot`
 - **29 Nov 2026** — Starred `byrantech/laptop`
 
 ---

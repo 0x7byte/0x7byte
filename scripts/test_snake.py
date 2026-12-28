@@ -55,7 +55,7 @@ def test_readme_uses_output_branch_svgs():
         "primaryLanguage": {"name": "Python", "color": "#3572A5"},
         "languages": {"edges": [{"size": 1, "node": {"name": "Python", "color": "#3572A5"}}]},
     }]
-    readme = build_readme(user, repositories, [], "test-version")
+    readme = build_readme(user, repositories, repositories, [], "test-version")
     assert '<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0x7byte/0x7byte/output/github-snake-dark.svg">' in readme
     assert '<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/0x7byte/0x7byte/output/github-snake.svg">' in readme
     assert '<img src="https://raw.githubusercontent.com/0x7byte/0x7byte/output/github-snake.svg"' in readme

@@ -38,6 +38,21 @@ query BuilderDossierProfile($login: String!) {
 """
 
 
+FOOTPRINT_QUERY = """
+query CodingFootprint {
+  viewer {
+    repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: UPDATED_AT, direction: DESC}) {
+      nodes {
+        name updatedAt
+        primaryLanguage { name }
+        languages(first: 30, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } }
+      }
+    }
+  }
+}
+"""
+
+
 def require_token() -> str:
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
@@ -92,6 +107,44 @@ def source_repositories(user: dict) -> list[dict]:
     return [repository for repository in user["repositories"]["nodes"] if repository["name"] != OWNER]
 
 
+def footprint_repositories(public_repositories: list[dict]) -> list[dict]:
+    """All owned repositories (public + private) for the Coding Footprint.
+
+    Requires PROFILE_STATS_TOKEN, a personal access token belonging to the
+    account owner: the workflow GITHUB_TOKEN can only read this profile
+    repository, so it cannot see the owner's other private repositories.
+    Without the secret, fall back to the public list so the sync still runs.
+    """
+    token = os.environ.get("PROFILE_STATS_TOKEN")
+    if not token:
+        print(
+            "PROFILE_STATS_TOKEN is not set; Coding Footprint falls back to "
+            "public repositories only until the secret is added.",
+            flush=True,
+        )
+        return public_repositories
+    request = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": FOOTPRINT_QUERY}).encode("utf-8"),
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "0x7byte-profile-sync",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT_SECONDS) as response:
+        payload = json.load(response)
+    if payload.get("errors"):
+        raise RuntimeError(f"GitHub GraphQL error: {payload['errors']}")
+    repositories = [
+        repository
+        for repository in payload["data"]["viewer"]["repositories"]["nodes"]
+        if repository["name"] != OWNER
+    ]
+    return repositories or public_repositories
+
+
 def language_sizes(repositories: list[dict]) -> Counter[str]:
     sizes: Counter[str] = Counter()
     for repository in repositories:
@@ -117,20 +170,18 @@ def native_footprint(repositories: list[dict]) -> list[str]:
     sizes = language_sizes(repositories)
     total = sum(sizes.values())
     if not total:
-        raise RuntimeError("No public language-byte data is available for the coding footprint.")
+        raise RuntimeError("No language-byte data is available for the coding footprint.")
     newest = max(repositories, key=lambda repository: repository["updatedAt"])
     newest_language = (newest.get("primaryLanguage") or {}).get("name")
     rows = sizes.most_common(5)
     return [
-        "## Coding Footprint in Public Source",
-        "",
-        f"> **Live public data** · {len(repositories)} public development repositories · latest source update {format_date(newest['updatedAt'])}",
+        "## Coding Footprint",
         "",
         "```text",
         *[text_bar(language, size, total, newest_language) for language, size in rows],
         "```",
         "",
-        "🟩 language share · 🟨 language of the latest public source update · ▫ remaining scale",
+        "🟩 language share · 🟨 language of the latest source update · ▫ remaining scale",
     ]
 
 
@@ -334,7 +385,7 @@ def project_record(repository: dict, ordinal: int, is_pinned: bool, is_open: boo
     ]
 
 
-def build_readme(user: dict, repositories: list[dict], events: list[dict], contribution_snake_version: str) -> str:
+def build_readme(user: dict, repositories: list[dict], footprint: list[dict], events: list[dict], contribution_snake_version: str) -> str:
     if not repositories:
         raise RuntimeError("No public non-profile repositories are available to synchronize.")
     pinned_names = {
@@ -373,7 +424,7 @@ def build_readme(user: dict, repositories: list[dict], events: list[dict], contr
         f"LATEST SOURCE        {newest['name']} · {format_date(newest['updatedAt'])}",
         "```",
         "",
-        *native_footprint(repositories),
+        *native_footprint(footprint),
         "",
         "<picture>",
         f"  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/{OWNER}/{OWNER}/output/github-snake-dark.svg\">",
@@ -401,7 +452,7 @@ def build_readme(user: dict, repositories: list[dict], events: list[dict], contr
             "",
             "---",
             "",
-            "<sub>Live public data only: repository records, pins, source updates, language bytes, stars, forks, contributions, and activity refresh every 5 minutes. New public repositories appear after the next successful synchronization. The Coding Footprint is native text, never an image.</sub>",
+            "<sub>Live data: repository records, pins, source updates, language bytes, stars, forks, contributions, and activity refresh every 5 minutes. New repositories appear after the next successful synchronization. The Coding Footprint is native text, never an image.</sub>",
             "",
         ]
     )
@@ -413,9 +464,10 @@ if __name__ == "__main__":
     user = account_data()
     print("Synchronizing recent public activity…", flush=True)
     repositories = source_repositories(user)
+    footprint = footprint_repositories(repositories)
     events = public_events()
     contribution_snake_version = render_contribution_snake(user)
     print("Writing builder dossier profile README…", flush=True)
     with open("README.md", "w", encoding="utf-8") as output:
-        output.write(build_readme(user, repositories, events, contribution_snake_version))
+        output.write(build_readme(user, repositories, footprint, events, contribution_snake_version))
     print("Builder dossier profile synchronization complete.", flush=True)

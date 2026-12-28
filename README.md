@@ -21,9 +21,7 @@ LAST CONTRIBUTION    27 Dec 2026
 LATEST SOURCE        0x7byte.github.io · 30 Nov 2026
 ```
 
-## Coding Footprint in Public Source
-
-> **Live public data** · 6 public development repositories · latest source update 30 Nov 2026
+## Coding Footprint
 
 ```text
 C          35.91%  🟩🟩🟩🟩🟩🟩🟩🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫  98,843 bytes
@@ -33,7 +31,7 @@ HTML       11.32%  🟩🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫�
 C++        08.68%  🟩🟩▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫▫  23,905 bytes
 ```
 
-🟩 language share · 🟨 language of the latest public source update · ▫ remaining scale
+🟩 language share · 🟨 language of the latest source update · ▫ remaining scale
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0x7byte/0x7byte/output/github-snake-dark.svg">
@@ -124,4 +122,4 @@ SYNC WINDOW    every 5 minutes
 
 ---
 
-<sub>Live public data only: repository records, pins, source updates, language bytes, stars, forks, contributions, and activity refresh every 5 minutes. New public repositories appear after the next successful synchronization. The Coding Footprint is native text, never an image.</sub>
+<sub>Live data: repository records, pins, source updates, language bytes, stars, forks, contributions, and activity refresh every 5 minutes. New repositories appear after the next successful synchronization. The Coding Footprint is native text, never an image.</sub>

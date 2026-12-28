@@ -133,15 +133,25 @@ def footprint_repositories(public_repositories: list[dict]) -> list[dict]:
             "User-Agent": "0x7byte-profile-sync",
         },
     )
-    with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT_SECONDS) as response:
-        payload = json.load(response)
-    if payload.get("errors"):
-        raise RuntimeError(f"GitHub GraphQL error: {payload['errors']}")
-    repositories = [
-        repository
-        for repository in payload["data"]["viewer"]["repositories"]["nodes"]
-        if repository["name"] != OWNER
-    ]
+    # A bad/expired token or a GraphQL error must never break the whole
+    # profile sync: warn and fall back to the public list instead.
+    try:
+        with urllib.request.urlopen(request, timeout=HTTP_TIMEOUT_SECONDS) as response:
+            payload = json.load(response)
+        if payload.get("errors"):
+            raise RuntimeError(f"GitHub GraphQL error: {payload['errors']}")
+        repositories = [
+            repository
+            for repository in payload["data"]["viewer"]["repositories"]["nodes"]
+            if repository["name"] != OWNER
+        ]
+    except Exception as error:  # noqa: BLE001 - fallback is intentional
+        print(
+            f"PROFILE_STATS_TOKEN query failed ({error}); Coding Footprint "
+            "falls back to public repositories only.",
+            flush=True,
+        )
+        return public_repositories
     return repositories or public_repositories
 
 

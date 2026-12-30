@@ -119,7 +119,6 @@ SYNC WINDOW    every 5 minutes
 - **28 Dec 2026** — Updated `0x7byte/0x7byte`
 - **02 Dec 2026** — Updated `0x7byte/0x7byte`
 - **30 Nov 2026** — Starred `blacklanternsecurity/bbot`
-- **29 Nov 2026** — Starred `byrantech/laptop`
 
 ---
 
